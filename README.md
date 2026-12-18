@@ -22,8 +22,16 @@ Hold Space or Launch, then release in the green band. Use Z and /, the arrow key
 
 Complete BOOST and take the center jump for 15 seconds of 5× scoring. Three marina locks start three-ball play. During multiball, complete both ramps and both orbits, then take the center for a 250,000-point super jackpot. Reach 600 HP for a 100,000-point dyno bonus. Speed and horsepower are game values.
 
+## Three playfields
+
+In single-ball play, light both Dive inserts by hitting BOOST targets or completing ramps on each side. Shoot the center jump when Dive is ready. A lit 5× shot and the race finish take priority.
+
+Hit both pumps in the Pump Room to ride the lift. On Summit Run, shoot through the checkered lock for 75,000 points and three-ball multiball. Hold only the right flipper at the lock to take the right wire. A miss on either deck returns your ball to the main table. Light three different switches for 10,000 and follow the numbered inserts in order for the chase bonus.
+
 ## Credits
 
-MACSBOOST supplied the branding, original racing concept and dealer ski geometry for this fan submission, inspired by [the MACSBOOST jet ski game](https://macsboost.com/game). The animated back display uses a reduced 3D mesh derived from the supplied GLB, with custom racing colors. The physical toy uses Tilt's supported cabinet primitives. Original table, rules, artwork and scoring run in the Tilt Arcade v2 custom pinball player.
+Required Notice: Copyright 2026 Mac McAlpine (https://macsboost.com)
 
-Version 1.0.0. The complete playable cartridge is the root machine.json. No external asset downloads are required by the cartridge.
+The SDTXX dealer mesh comes from [MACSBOOST Watercraft Racing](https://github.com/macsboost/watercraft-racing) with a custom MACSBOOST #16 livery. See [NOTICE.md](NOTICE.md) and [LICENSE.md](LICENSE.md) for the source asset terms. The owner authorized commercial display by Tilt Arcade for this release.
+
+Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.0.0 cartridge.
