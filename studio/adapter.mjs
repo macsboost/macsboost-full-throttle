@@ -59,6 +59,20 @@ change('if(G(0,0,1280,720,E),B.broadcast)B.broadcast(w,{t:T,dt:f,pos:r8,rank:O,s
 change('y:190-(nA?118*Math.sin(Math.PI*(7-nA)/7):0)','y:144')
 change('B.translate(228,190)','B.translate(228,144)')
 const hardware=readFileSync(new URL('hardware.js',import.meta.url),'utf8')
+const skin=readFileSync(new URL('finish.js',import.meta.url),'utf8')
+const image=readFileSync(new URL('playfield.rgb',import.meta.url))
+if(image.length!==1500000)throw Error('Use a 500 x 1000 RGB field')
+const first=code.indexOf('let F=B.createLinearGradient(0,0,0,1e3)',code.indexOf('function $w('))
+const end=code.indexOf('B=w}B.save(),B.drawImage(J8',first)
+if(first<0||end<first)throw Error('Missing floor hook')
+change(code.slice(first,end),'lakePrint(B,k8("'+image.toString('base64')+'",Uint8Array));')
+change('N&&c(228,477,75,"#baff09a3"),H(M,"M123 493L137 452H332L318 493Z",4,N?f:I),T(x,228,480,23,ZA>0||EA?f:E,186)',
+ 'N&&c(228,799,49,"#baff09a3"),H(M,"M145 816L155 787H311L301 816Z",2,N?f:I),T(x,228,808,16,ZA>0||EA?f:E,140)')
+change('M119 715H337L281 783H175Z','M120 719H336L278 782H178Z')
+change('h(M,228,829,30,3,F),T("SAVE",228,835,16,F)','h(M,228,839,19,2,F),T("SAVE",228,843,12,F)')
+change('v("#aaffff7f",228+z(F*16)*224','v("#aaffff34",228+z(F*16)*224')
+change('h(f,Q,R,32+3*z(i*5))','h(M,Q,R,28,3,f)')
+code+=skin
 
 code+=`
 function activeSurface(level){
@@ -95,6 +109,7 @@ function cartridge(dt,pad,game,screen,back){
     game.parts.push(...supports)
     PB(game,skiAngle,Math.sin(XA*Math.PI)*42+2*Math.sin(i*5)+(N?8:0))
     rig(game,game.parts.at(-1),AA,N)
+    marineFinish(game,i)
     // Contact shadows anchor the rails and rubbers on the printed field.
     screen.save()
     screen.fillStyle='#00152f54'
