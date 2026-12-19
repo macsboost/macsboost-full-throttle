@@ -1,8 +1,14 @@
-# MACSBOOST Full Throttle
+# MACSBOOST Full Throttle Unlimited
 
 A solo jet ski racing pinball table for [Tilt Arcade](https://tilt-arcade.com). Seven passes take you from the back of the pack to a four-ball finish.
 
 ![Full Throttle mountain lake race](cover.webp)
+
+## Classic pinball cartridge 3.0.1
+
+The Tilt v2 cartridge now uses the arcade’s classic cabinet, the gallery’s saved pinch zoom and the shared in-game Camera control. Use Standing (35°), Overhead (90°) or Page Up and Page Down. The Pump Room and Summit Run use their physical heights. When you return, the main table keeps your chosen angle. Headset tracking stays in control in VR.
+
+The gallery uses a still of the actual playfield and race display. The same wire paths render in the gallery and in play. During play, the race display refreshes independently of the ball, with extra updates for launch, scoring, deck changes and the final result.
 
 ## Play the release
 
@@ -34,4 +40,19 @@ Required Notice: Copyright 2026 Mac McAlpine (https://macsboost.com)
 
 The SDTXX dealer mesh comes from [MACSBOOST Watercraft Racing](https://github.com/macsboost/watercraft-racing) with a custom MACSBOOST #16 livery. See [NOTICE.md](NOTICE.md) and [LICENSE.md](LICENSE.md) for the source asset terms. The owner authorized commercial display by Tilt Arcade for this release.
 
-Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.0.0 cartridge.
+Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.0.1 cartridge.
+
+## Rebuild and check
+
+Use Node.js 24 and the checked-in SDK packer. The adapter reads the original 3.0.0 game program from the tagged Git object and checks its digest. It retains the solver, artwork and the dealer model. Run these commands from the repository root with a full Git checkout.
+
+```sh
+git show v3.0.0:machine.json > studio/base.json
+node studio/adapter.mjs studio/base.json
+node studio/pack.mjs
+node studio/pack.mjs --release v3.0.1
+node --test studio/test.mjs
+cmp machine.json studio/machine.json
+```
+
+The editable profile and gallery art live in `studio/cabinet.json`. The game program and machine file under `studio/` are generated. The arcade reads the packed file at the repository root.
