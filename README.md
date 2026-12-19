@@ -4,7 +4,11 @@ A solo jet ski racing pinball table for [Tilt Arcade](https://tilt-arcade.com). 
 
 ![Full Throttle mountain lake race](cover.webp)
 
-## Classic pinball cartridge 3.0.3
+## Classic pinball cartridge 3.1.0
+
+The lake racing playfield adds an alpine storm scene, a central rider, checkered gates and twin turbine graphics. Turquoise bumper lenses, polished posts and illuminated flipper inserts follow the original hardware. The numbered targets, physical ramps, launch and race rules retain their original positions and scoring.
+
+The Studio adapter loads the finish from `studio/finish.js` and the embedded 500 × 1000 RGB artwork from `studio/playfield.rgb` at build time.
 
 The Tilt v2 cartridge now uses the arcade’s classic cabinet, the gallery’s saved pinch zoom and the shared in-game Camera control. Use Standing (35°), Overhead (90°) or Page Up and Page Down. The Pump Room and Summit Run use their physical heights. When you return, the main table keeps your chosen angle. Headset tracking stays in control in VR.
 
@@ -40,17 +44,17 @@ Required Notice: Copyright 2026 Mac McAlpine (https://macsboost.com)
 
 The SDTXX dealer mesh comes from [MACSBOOST Watercraft Racing](https://github.com/macsboost/watercraft-racing) with a custom MACSBOOST #16 livery. See [NOTICE.md](NOTICE.md) and [LICENSE.md](LICENSE.md) for the source asset terms. The owner authorized commercial display by Tilt Arcade for this release.
 
-Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.0.3 cartridge.
+Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.1.0 cartridge.
 
 ## Rebuild and check
 
-Use Node.js 24 and the checked-in SDK packer. The adapter reads the original 3.0.0 game program from the tagged Git object and checks its digest. It retains the solver, artwork and the dealer model. Run these commands from the repository root with a full Git checkout.
+Use Node.js 24 and the checked-in SDK packer. The adapter reads the original 3.0.0 game program from the tagged Git object and checks its digest. It retains the solver and dealer model and replaces the main playfield artwork. Run these commands from the repository root with a full Git checkout.
 
 ```sh
 git show v3.0.0:machine.json > studio/base.json
 node studio/adapter.mjs studio/base.json
 node studio/pack.mjs
-node studio/pack.mjs --release v3.0.3
+node studio/pack.mjs --release v3.1.0
 node --test studio/test.mjs
 cmp machine.json studio/machine.json
 ```
