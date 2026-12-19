@@ -179,8 +179,8 @@ function encode(quality){
  return bytes
 }
 async function write(){
- // 42,000 characters, including the URI prefix and base64 padding.
- const maxBytes=Math.floor((42000-'data:image/webp;base64,'.length)/4)*3
+ // 32,200 characters, leaving room for cover, rails and JSONB separators in the 64 KiB listing.
+ const maxBytes=Math.floor((32200-'data:image/webp;base64,'.length)/4)*3
  let low=1,high=95,quality=0,bytes
  while(low<=high){
    const q=(low+high)>>1,encoded=encode(q)
@@ -191,7 +191,7 @@ async function write(){
  const preview='data:image/webp;base64,'+bytes.toString('base64')
  const gallery={rails,preview,attract:true}
  const profile={...machine.pinball,...gallery}
- assert.ok(preview.length<=42000&&JSON.stringify(profile).length<=65536)
+ assert.ok(preview.length<=32200&&JSON.stringify(profile).length<=65536)
  // Inside the Tilt source workspace also verify with the shared decoder.
  if(fs.existsSync(__dirname+'/../spec/arcade/src/pinball.ts')){
    const {parsePinball}=await import('../spec/arcade/src/pinball.ts')
