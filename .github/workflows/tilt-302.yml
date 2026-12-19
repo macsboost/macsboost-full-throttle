@@ -1,0 +1,38 @@
+name: Check and pack MACSBOOST 3.0.2
+on:
+  push:
+    branches: [release/tilt-v3.0.2]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.repository == 'macsboost/macsboost-full-throttle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Reproduce the reviewed file and create a release candidate
+        run: |
+          set -euo pipefail
+          git show d2d7909a173667eef925a2cd2302681e3858ff08:machine.json > studio/base.json
+          node studio/adapter.mjs studio/base.json
+          node studio/pack.mjs
+          node studio/pack.mjs --release v3.0.2
+          node --test studio/test.mjs
+          cp studio/machine.json machine.json
+          echo 'ee5520106a2f6984b2a5fba98a6e6abbf02e56daf0e8bc43452c01622b2eb3f8  machine.json' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=91f051f578f2520db4fa2c5dc381978e2b73b490
+          git read-tree "$base"
+          git add README.md studio/{adapter.mjs,hardware.js,cabinet.json,pack.mjs,gallery.cjs,test.mjs} machine.json
+          tree=$(git write-tree)
+          candidate=$(git commit-tree "$tree" -p "$base" -m 'Restore the mounted ski, ramp beds, table mechanisms and animated race preview in 3.0.2')
+          git diff --stat "$base" "$candidate"
+          git push origin "$candidate:refs/heads/build/macsboost-302"

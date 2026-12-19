@@ -4,92 +4,117 @@ import { isDeepStrictEqual } from "node:util";
 import { Script } from "node:vm";
 
 // src/pinball.ts
-function check(ok, reason) {
-  if (!ok) throw Error("pinball: " + reason);
+function check(ok        ,reason       )            {
+  if(!ok)throw Error('pinball: '+reason)
 }
-function object(raw, keys, path) {
-  check(raw && typeof raw === "object" && !Array.isArray(raw) && (Object.getPrototypeOf(raw) === Object.prototype || Object.getPrototypeOf(raw) === null), path + " must be an object.");
-  check(Object.keys(raw).every((k) => keys.includes(k)), "Unsupported field in " + path + ".");
-  return raw;
+function object(raw        ,keys         ,path       ){
+  check(raw&&typeof raw==='object'&&!Array.isArray(raw)&&
+    (Object.getPrototypeOf(raw)===Object.prototype||Object.getPrototypeOf(raw)===null),path+' must be an object.')
+  check(Object.keys(raw).every(k=>keys.includes(k)),'Unsupported field in '+path+'.')
+  return raw                          
 }
-function range(value, min, max, path) {
-  check(
-    typeof value === "number" && Number.isFinite(value) && value >= min && value <= max,
-    path + " must be between " + min + " and " + max + "."
-  );
-  return value;
+function range(value        ,min       ,max       ,path       ){
+  check(typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max,
+    path+' must be between '+min+' and '+max+'.')
+  return value
 }
-function thumbnail(input) {
-  const prefix = "data:image/webp;base64,";
-  check(
-    typeof input === "string" && input.startsWith(prefix) && input.length <= 32768,
-    "preview must be an embedded WebP data URI up to 32,768 characters."
-  );
-  const data = input.slice(prefix.length);
-  check(data.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(data), "Invalid preview encoding.");
-  const bytes = atob(data);
-  const u16 = (n) => bytes.charCodeAt(n) + 256 * bytes.charCodeAt(n + 1);
-  const u32 = (n) => u16(n) + 65536 * u16(n + 2);
-  const chunk = u32(16);
-  check(bytes.slice(0, 4) === "RIFF" && u32(4) + 8 === bytes.length && bytes.slice(8, 12) === "WEBP" && chunk + 20 + chunk % 2 === bytes.length, "Invalid preview container.");
-  const type = bytes.slice(12, 16);
-  const dims = u32(21);
-  const valid = type === "VP8 " && chunk > 10 && bytes.slice(23, 26) === "\x9D*" && u16(26) === 512 && u16(28) === 512 || type === "VP8L" && chunk > 5 && bytes.charCodeAt(20) === 47 && (dims & 16383) === 511 && (dims >>> 14 & 16383) === 511;
-  check(valid, "Use a 512 \xD7 512 simple WebP preview without animation or metadata.");
-  return input;
+
+// A small inline snapshot survives catalog compaction. Inspect the dimensions
+// before letting the browser decode it. Only single-image simple WebP is allowed.
+function thumbnail(input        ,attract        ){
+  const prefix='data:image/webp;base64,'
+  const max=attract?42000:32768
+  check(typeof input==='string'&&input.startsWith(prefix)&&input.length<=max,
+    'preview must be an embedded WebP data URI up to '+max+' characters.')
+  const data=input.slice(prefix.length)
+  check(data.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(data),'Invalid preview encoding.')
+  const bytes=atob(data)
+  const u16=(n       )=>bytes.charCodeAt(n)+256*bytes.charCodeAt(n+1)
+  const u32=(n       )=>u16(n)+65536*u16(n+2)
+  const chunk=u32(16)
+  check(bytes.slice(0,4)==='RIFF'&&u32(4)+8===bytes.length&&bytes.slice(8,12)==='WEBP'&&
+    chunk+20+chunk%2===bytes.length,'Invalid preview container.')
+  const type=bytes.slice(12,16)
+  const dims=u32(21)
+  const valid=type==='VP8 '&&chunk>10&&bytes.slice(23,26)==='\x9d\x01\x2a'&&u16(26)===512&&u16(28)===512||
+    type==='VP8L'&&chunk>5&&bytes.charCodeAt(20)===47&&(dims&16383)===511&&((dims>>>14)&16383)===511
+  check(valid,'Use a 512 × 512 simple WebP preview without animation or metadata.')
+  return input
 }
-function parsePinball(input) {
-  const p = object(input, ["version", "shell", "decks", "rails", "preview"], "profile");
-  check(p.version === 1 && p.shell === "classic", 'Expected version 1 and shell "classic".');
-  const result = { version: 1, shell: "classic" };
-  if ("decks" in p) {
-    check(Array.isArray(p.decks) && p.decks.length <= 8, "Expected up to 8 additional decks.");
-    const seen = /* @__PURE__ */ new Set(["main"]);
-    result.decks = Array.from(p.decks, (raw, i) => {
-      const path = "decks[" + i + "]";
-      const d = object(raw, ["id", "x", "y", "z", "width", "depth"], path);
-      const id = d.id;
-      check(
-        typeof id === "string" && /^[a-z][a-z0-9_-]{0,23}$/.test(id) && !seen.has(id),
-        path + " needs a unique lowercase ID. The main deck is implicit."
-      );
-      seen.add(id);
-      const width = range(d.width, 48, 500, path + ".width"), depth = range(d.depth, 48, 1e3, path + ".depth");
-      const x = range(d.x, width / 2, 500 - width / 2, path + ".x"), y = range(d.y, depth / 2, 1e3 - depth / 2, path + ".y");
-      return { id, x, y, z: range(d.z, -150, 226, path + ".z"), width, depth };
-    });
+
+function parsePinball(input        )               {
+  const p=object(input,['version','shell','decks','rails','ramps','preview','attract'],'profile')
+  check(p.version===1&&p.shell==='classic','Expected version 1 and shell "classic".')
+  const result               ={version:1,shell:'classic'}
+  if('decks' in p){
+    check(Array.isArray(p.decks)&&p.decks.length<=8,'Expected up to 8 additional decks.')
+    const seen=new Set(['main'])
+    result.decks=Array.from(p.decks,(raw,i)=>{
+      const path='decks['+i+']'
+      const d=object(raw,['id','x','y','z','width','depth'],path)
+      const id=d.id
+      check(typeof id==='string'&&/^[a-z][a-z0-9_-]{0,23}$/.test(id)&&!seen.has(id),
+        path+' needs a unique lowercase ID. The main deck is implicit.')
+      seen.add(id)
+      const width=range(d.width,48,500,path+'.width'),depth=range(d.depth,48,1000,path+'.depth')
+      const x=range(d.x,width/2,500-width/2,path+'.x'),y=range(d.y,depth/2,1000-depth/2,path+'.y')
+      return {id,x,y,z:range(d.z,-150,226,path+'.z'),width,depth}
+    })
   }
-  if ("rails" in p) {
-    check(Array.isArray(p.rails) && p.rails.length <= 16, "Expected up to 16 rails.");
-    let count = 0;
-    result.rails = Array.from(p.rails, (raw, i) => {
-      const path = "rails[" + i + "]";
-      const r = object(raw, ["points", "radius", "color"], path);
-      const radius = range(r.radius, 0.5, 8, path + ".radius");
-      const color2 = r.color;
-      check(typeof color2 === "string" && /^#[a-f0-9]{6}$/i.test(color2), path + " needs a six-digit hex color.");
-      check(
-        Array.isArray(r.points) && r.points.length >= 2 && r.points.length <= 128,
-        path + " needs 2\u2013128 [x,y,z] points."
-      );
-      count += r.points.length;
-      check(count <= 1024, "Use at most 1,024 rail points in total.");
-      const points = [];
-      for (const point of r.points) {
-        check(Array.isArray(point) && point.length === 3, path + " needs [x,y,z] triples.");
-        const x = range(point[0], radius, 500 - radius, path + " x");
-        const y = range(point[1], radius, 1e3 - radius, path + " y");
-        const z = range(point[2], -150 + radius, 250 - radius, path + " z");
-        const prev = points.at(-1);
-        check(!prev || Math.hypot(prev[0] - x, prev[1] - y, prev[2] - z) >= 0.01, path + " has a zero-length segment.");
-        points.push([x, y, z]);
+  if('rails' in p){
+    check(Array.isArray(p.rails)&&p.rails.length<=16,'Expected up to 16 rails.')
+    let count=0
+    result.rails=Array.from(p.rails,(raw,i)=>{
+      const path='rails['+i+']'
+      const r=object(raw,['points','radius','color'],path)
+      const radius=range(r.radius,.5,8,path+'.radius')
+      const color=r.color
+      check(typeof color==='string'&&/^#[a-f0-9]{6}$/i.test(color),path+' needs a six-digit hex color.')
+      check(Array.isArray(r.points)&&r.points.length>=2&&r.points.length<=128,
+        path+' needs 2–128 [x,y,z] points.')
+      count+=r.points.length
+      check(count<=1024,'Use at most 1,024 rail points in total.')
+      const points                      =[]
+      for(const point of r.points){
+        check(Array.isArray(point)&&point.length===3,path+' needs [x,y,z] triples.')
+        const x=range(point[0],radius,500-radius,path+' x')
+        const y=range(point[1],radius,1000-radius,path+' y')
+        const z=range(point[2],-150+radius,250-radius,path+' z')
+        const prev=points.at(-1)
+        check(!prev||Math.hypot(prev[0]-x,prev[1]-y,prev[2]-z)>=.01,path+' has a zero-length segment.')
+        points.push([x,y,z])
       }
-      return { points, radius, color: color2 };
-    });
+      return {points,radius,color}
+    })
   }
-  if ("preview" in p) result.preview = thumbnail(p.preview);
-  check(JSON.stringify(result).length <= 65536, "Keep the profile within 64 KiB for the gallery.");
-  return result;
+  if('attract' in p)check(p.attract===true&&'preview' in p,'attract must be true with a preview atlas.')
+  if('ramps' in p){
+    const rails=result.rails??[],used=new Set        ()
+    check(Array.isArray(p.ramps)&&p.ramps.length<=8,'Expected up to eight pairs of ramp edges.')
+    result.ramps=Array.from(p.ramps,(entry,i)                       =>{
+      const path='ramps['+i+']'
+      check(Array.isArray(entry)&&entry.length===3&&entry.every(Number.isInteger),path+' needs two rail indices and a bed length.')
+      const [left,right,count]=entry
+      for(const id of [left,right]){
+        check(id>=0&&id<rails.length&&!used.has(id),path+' must reference distinct, unused rails.')
+        used.add(id)
+      }
+      const a=rails[left].points,b=rails[right].points
+      check(a.length===b.length&&count>=2&&count<=a.length,path+' needs matching stations and a valid bed length.')
+      for(let j=0;j<a.length;j++){
+        const width=Math.hypot(a[j][0]-b[j][0],a[j][1]-b[j][1])
+        check(width>=28&&width<=100&&Math.abs(a[j][2]-b[j][2])<=6,path+' needs parallel ramp edges.')
+        for(const [x,y,z] of [a[j],b[j]])
+          check(x>=2.25&&x<=497.75&&y>=2.25&&y<=997.75&&z>=-132.7&&z<=245.75,path+' needs room for brackets and lights.')
+      }
+      return [left,right,count]
+    })
+  }
+  if('preview' in p)result.preview=thumbnail(p.preview,p.attract===true)
+  if(p.attract===true)result.attract=true
+  // After normalization the profile is ASCII, so character and UTF-8 counts agree.
+  check(JSON.stringify(result).length<=65536,'Keep the profile within 64 KiB for the gallery.')
+  return result
 }
 
 // src/contact.ts
