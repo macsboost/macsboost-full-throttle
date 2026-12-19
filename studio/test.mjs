@@ -138,6 +138,7 @@ for(const route of ['pump miss','summit miss','left lock','right lock']){
       shoot(161,458,0,-680)
       shoot(289,458,0,-680)
       assert.equal(game.level.stage,'lift')
+      assert.ok(game.parts.some(p=>p.shape==='rod'&&Number.isFinite(p.pitch)))
       until(()=>game.level.stage==='upper')
       assert.equal(game.deck,'summit')
       assert.equal(game.parts.find(p=>p.shape==='ball').z,130)
@@ -158,3 +159,20 @@ for(const route of ['pump miss','summit miss','left lock','right lock']){
     console.log(route,stats())
   })
 }
+
+test('Ski stays seated on its lift and the launch spring compresses from the front',()=>{
+  const {game,tick}=cabinet()
+  tick()
+  const spring=()=>game.parts.find(p=>p.shape==='spring')
+  const resting=spring().d
+  for(let i=0;i<100;i++){
+    tick({a:i<40,power:i<40?.65:0})
+    const boat=game.parts.find(p=>p.shape==='model')
+    const lift=game.parts.find(p=>p.shape==='cylinder'&&p.w===14&&p.x===228&&p.y===144)
+    assert.equal(boat.x,lift.x)
+    assert.equal(boat.y,lift.y)
+    assert.ok(Math.abs(lift.z+lift.h/2-(boat.z-boat.h/2+1))<1e-6)
+    assert.equal(spring().y+spring().d/2,988)
+    if(i===39)assert.ok(spring().d<resting)
+  }
+})

@@ -54,6 +54,12 @@ function BB(w,B,f,I,D,E){
 change('if(G(0,0,1280,720,E),B.broadcast)B.broadcast(w,{t:T,dt:f,pos:r8,rank:O,speed:UA,leap:W,boost:N,end:R,turn:iA,storm:O===4,won:Y,victory:nA,replayAt:K8,idle:Q,xr:!!B.immersive});else{',
        'G(0,0,1280,720,E);{')
 
+// Move the gimbal rearward so the banked tail clears the crossing wire.
+// Victory lifts the same piston vertically while retaining its centerline.
+change('y:190-(nA?118*Math.sin(Math.PI*(7-nA)/7):0)','y:144')
+change('B.translate(228,190)','B.translate(228,144)')
+const hardware=readFileSync(new URL('hardware.js',import.meta.url),'utf8')
+
 code+=`
 function activeSurface(level){
   const ball=level.b
@@ -77,6 +83,7 @@ for(const {hardware:{posts}} of qA.ramps){
   }
 }
 
+${hardware}
 let elapsed=0,lastDeck='',lastMessage='',lastScore=-1
 function cartridge(dt,pad,game,screen,back){
   mw(dt,pad,game)
@@ -87,7 +94,22 @@ function cartridge(dt,pad,game,screen,back){
     pw(screen,level)
     game.parts.push(...supports)
     PB(game,skiAngle,Math.sin(XA*Math.PI)*42+2*Math.sin(i*5)+(N?8:0))
-  }else hw(screen,level)
+    rig(game,game.parts.at(-1),AA,N)
+    // Contact shadows anchor the rails and rubbers on the printed field.
+    screen.save()
+    screen.fillStyle='#00152f54'
+    for(const p of game.parts)if(p.shape==='box'&&p.z<25&&p.h>9){
+      screen.save()
+      screen.translate(p.x+3,p.y+4)
+      screen.rotate(p.angle||0)
+      screen.fillRect(-p.w/2,-p.d/2,p.w,p.d)
+      screen.restore()
+    }
+    screen.restore()
+  }else{
+    hw(screen,level)
+    transitHardware(game)
+  }
 
   // Sample peak speed on every simulation frame. Draw the race board at
   // 15 Hz during normal play and 30 Hz while aiming for the launch window.
