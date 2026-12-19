@@ -1,38 +1,23 @@
-name: Check and pack MACSBOOST 3.0.2
+name: Publish Full Throttle Unlimited 3.0.2
 on:
   push:
     branches: [release/tilt-v3.0.2]
 permissions:
   contents: write
 jobs:
-  build:
+  release:
     if: github.repository == 'macsboost/macsboost-full-throttle'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '24'
-          package-manager-cache: false
-      - name: Reproduce the reviewed file and create a release candidate
+      - name: Check the exact cartridge and publish its pinned commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: macsboost/macsboost-full-throttle
+          TARGET: '090d7b099a35734e76530cb84fed952fc28dde18'
         run: |
           set -euo pipefail
-          git show d2d7909a173667eef925a2cd2302681e3858ff08:machine.json > studio/base.json
-          node studio/adapter.mjs studio/base.json
-          node studio/pack.mjs
-          node studio/pack.mjs --release v3.0.2
-          node --test studio/test.mjs
-          cp studio/machine.json machine.json
+          gh api "repos/$GH_REPO/contents/machine.json?ref=$TARGET" -H 'Accept: application/vnd.github.raw+json' > machine.json
           echo 'ee5520106a2f6984b2a5fba98a6e6abbf02e56daf0e8bc43452c01622b2eb3f8  machine.json' | sha256sum --check
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          base=91f051f578f2520db4fa2c5dc381978e2b73b490
-          git read-tree "$base"
-          git add README.md studio/{adapter.mjs,hardware.js,cabinet.json,pack.mjs,gallery.cjs,test.mjs} machine.json
-          tree=$(git write-tree)
-          candidate=$(git commit-tree "$tree" -p "$base" -m 'Restore the mounted ski, ramp beds, table mechanisms and animated race preview in 3.0.2')
-          git diff --stat "$base" "$candidate"
-          git push origin "$candidate:refs/heads/build/macsboost-302"
+          jq -e '.version == "3.0.2" and .pinball.shell == "classic" and .pinball.version == 1 and .discoverable == true' machine.json
+          gh release create v3.0.2 --target "$TARGET" --title 'MACSBOOST Full Throttle Unlimited 3.0.2' --notes 'Full Throttle Unlimited 3.0.2 adds a moving lift and saddle for the ski, illuminated ramp beds, a working plunger spring, jet spinner and deck transfer wires. Tilt Arcade now shows the live race on the main backglass and a short loop in the gallery. The race rules and scoring are unchanged.' --latest
