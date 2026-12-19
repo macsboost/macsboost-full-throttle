@@ -176,3 +176,12 @@ test('Ski stays seated on its lift and the launch spring compresses from the fro
     if(i===39)assert.ok(spring().d<resting)
   }
 })
+
+test('Catalog listing fits the registry including JSONB separators',()=>{
+  const data=readFileSync(new URL('machine.json',import.meta.url))
+  const entry={...JSON.parse(data),code:true,externalMachine:{bytes:data.length,sha256:'0'.repeat(64)}}
+  // Overestimate spaces by also counting punctuation inside text fields.
+  const text=JSON.stringify(entry).replace(/[:,]/g,'$& ')
+  const bytes=Buffer.byteLength(text)
+  assert.ok(bytes<=65536,'Catalog needs '+bytes+' bytes')
+})
