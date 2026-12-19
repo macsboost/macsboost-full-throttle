@@ -1,0 +1,23 @@
+name: Publish Full Throttle Unlimited 3.0.1
+on:
+  push:
+    branches: [release/tilt-v3.0.1]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'macsboost/macsboost-full-throttle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check the exact cartridge and publish its pinned commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: macsboost/macsboost-full-throttle
+          TARGET: '91f051f578f2520db4fa2c5dc381978e2b73b490'
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/contents/machine.json?ref=$TARGET" -H 'Accept: application/vnd.github.raw+json' > machine.json
+          echo 'fb495c15a6060822534320a16badb46a1b8549217b62c05c15ae6e3ff751c651  machine.json' | sha256sum --check
+          jq -e '.version == "3.0.1" and .pinball.shell == "classic" and .pinball.version == 1 and .discoverable == true' machine.json
+          gh release create v3.0.1 --target "$TARGET" --title 'MACSBOOST Full Throttle Unlimited 3.0.1' --notes 'Classic Tilt pinball cabinet and gallery zoom, adjustable gameplay camera, full-height Pump Room and Summit Run, shared wire ramps and an independently refreshed race display. This cartridge retains the original racing physics, scoring and textured MACSBOOST ski.' --latest
