@@ -4,9 +4,9 @@ A solo jet ski racing pinball table for [Tilt Arcade](https://tilt-arcade.com). 
 
 ![Full Throttle mountain lake race](cover.webp)
 
-## Classic pinball cartridge 3.3.0
+## Classic pinball cartridge 3.3.1
 
-Shoot the left ramp with speed to enter the Whirlpool. Its elevated wire spiral descends through 2¼ turns and feeds the right inlane. The Dive hatch remains separate.
+Shoot the left ramp with speed to enter the Whirlpool. Its elevated wire spiral descends through 2¼ turns and feeds the right inlane. The Dive hatch remains separate. Version 3.3.1 smooths both returns, aligns the cyan strips with the steel rails and eases the speed change at the Whirlpool entrance.
 
 The lake racing playfield adds an alpine storm scene, a central rider, checkered gates and twin turbine graphics. Turquoise bumper lenses, polished posts and illuminated flipper inserts follow the original hardware. The numbered targets, physical ramps, launch and race rules retain their original positions and scoring.
 
@@ -46,7 +46,7 @@ Required Notice: Copyright 2026 Mac McAlpine (https://macsboost.com)
 
 The SDTXX dealer mesh comes from [MACSBOOST Watercraft Racing](https://github.com/macsboost/watercraft-racing) with a custom MACSBOOST #16 livery. See [NOTICE.md](NOTICE.md) and [LICENSE.md](LICENSE.md) for the source asset terms. The owner authorized commercial display by Tilt Arcade for this release.
 
-Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.3.0 cartridge.
+Tilt Arcade supplied the contact solver, wireforms and multi-level mechanisms. Full Throttle supplies its own table geometry, race rules, artwork and back display. The root machine.json contains the complete v3.3.1 cartridge.
 
 ## Rebuild and check
 
@@ -56,7 +56,7 @@ Use Node.js 24 and the checked-in SDK packer. The adapter reads the original 3.0
 git show v3.0.0:machine.json > studio/base.json
 node studio/adapter.mjs studio/base.json
 node studio/pack.mjs
-node studio/pack.mjs --release v3.3.0
+node studio/pack.mjs --release v3.3.1
 node --test studio/test.mjs
 cmp machine.json studio/machine.json
 ```

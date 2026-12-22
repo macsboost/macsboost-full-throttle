@@ -205,3 +205,65 @@ test('Whirlpool captures a left ramp shot for two full turns and feeds the right
  assert.ok(angle>Math.PI*4,String(angle))
  assert.ok(highest>135&&b.ramp===-1&&Math.abs(b.x-388)<5&&b.y>675)
 })
+
+const Guide=Function('return '+readFileSync(new URL('guide.js',import.meta.url),'utf8').trim())()
+const guide=new Guide(()=>{})
+const rails=JSON.parse(readFileSync(new URL('cabinet.json',import.meta.url))).pinball.rails.map(r=>r.points)
+test('Both raised ramps and accent lines use matching stations within the gallery budget',()=>{
+ assert.equal(rails.length,14)
+ assert.ok(rails.flat().length<=1024)
+ for(const pts of rails)assert.ok(pts.length<=128)
+ for(const id of [1,4,8,11]) {
+   assert.equal(rails[id].length,rails[id+1].length)
+   assert.equal(rails[id].length,rails[id-1].length)
+   for(const [i,[x,y,z]] of rails[id].entries()){
+     const [u,v,w]=rails[id+1][i]
+     assert.equal(x,u);assert.equal(y,v);assert.ok(Math.abs(z-w-3)<1e-8)
+   }
+ }
+ for(const id of [1,8])for(const [i,[x,y,z]] of rails[id].entries()){
+   const [u,v,w]=rails[id+3][i]
+   assert.ok(Math.hypot(x-u,y-v)>=31.98);assert.equal(z,w)
+ }
+})
+
+test('Position and velocity are continuous at every guide join in both directions',()=>{
+ for(const [ramp,{lengths}] of guide.ramps.entries()){
+   for(const trackSpeed of [750,-650])for(const d of lengths.slice(1,-1)){
+     const samples=[-1e-6,1e-6].map(delta=>{
+       const b={ramp,distance:d+delta,trackSpeed}
+       guide.positionOnTrack(b,0)
+       assert.equal(b.trackSpeed,trackSpeed)
+       return b
+     })
+     const [a,b]=samples
+     assert.ok(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<.000003)
+     assert.ok(Math.hypot(a.vx-b.vx,a.vy-b.vy)<.001)
+   }
+ }
+})
+
+test('All 4,682 speeds return or clear the crest without a magnetic speed jump',()=>{
+ for(const ramp of [0,1]){
+   let first=0,worst=0
+   for(let speed=260;speed<=2600;speed++){
+     const b={distance:0,trackSpeed:speed,ramp}
+     let n=0
+     while(b.ramp>=0&&n++<2400){
+       const before=b.trackSpeed
+       guide.followTrack(b,1/480)
+       if(b.trackSpeed!==undefined)worst=Math.max(worst,Math.abs(b.trackSpeed-before))
+     }
+     assert.equal(b.ramp,-1,'Stalled at '+speed)
+     if(b.y>675){
+       first||=speed
+       assert.equal(b.x,ramp?68:388);assert.ok(b.y<745)
+     }else{
+       assert.equal(first,0);assert.equal(b.y,380)
+     }
+   }
+   console.log('Ramp',ramp,'first clear',first,'max step Δv',worst,'mm/s')
+   assert.ok(first>=1000&&first<1400)
+   assert.ok(worst<50)
+ }
+})
