@@ -1,7 +1,7 @@
 {
   "name": "MACSBOOST Full Throttle Unlimited",
   "genre": "Jet ski racing",
-  "version": "3.1.0",
+  "version": "3.3.0",
   "schemaVersion": 2,
   "engine": "tilt-v2",
   "cabinet": "pinball",
@@ -9,7 +9,7 @@
   "secondary": "#27e9f2",
   "difficulty": "Advanced",
   "description": "Race seven rivals on a mountain lake. Dive below the playfield, restart both pumps and ride the lift to Summit Run for three-ball multiball. Take first place for a four-ball finale.",
-  "instructions": "Hold Launch or Space and release near 70%. Flip with Z and / or Shift. B nudges. Light both Dive inserts with BOOST or ramps, then shoot center with one ball. Hit both pumps and lock the ball at the summit for multiball. Race finishes and 5× take priority. Use Camera or Page Up and Page Down to adjust your view.",
+  "instructions": "Shoot the left ramp hard to ride the elevated Whirlpool. Hold Launch or Space and release near 70%. Flip with Z and / or Shift. B nudges. Light both Dive inserts with BOOST or ramps, then shoot center with one ball. Hit both pumps and lock the ball at the summit for multiball. Race finishes and 5× take priority. Use Camera or Page Up and Page Down to adjust your view.",
   "discoverable": true,
   "cover": "data:image/webp;base64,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",
   "pinball": {
@@ -237,324 +237,344 @@
             103.04
           ],
           [
-            257.18,
-            275.9,
-            102.15
+            257.49,
+            276.18,
+            102.19
           ],
           [
-            266.28,
-            283.69,
-            101.05
+            267.4,
+            286.47,
+            102.66
           ],
           [
-            276.06,
-            292.27,
-            99.71
+            276.43,
+            298.29,
+            103.96
           ],
           [
-            286.25,
-            301.38,
-            98.19
+            284.7,
+            311,
+            105.96
           ],
           [
-            296.63,
-            310.76,
-            96.55
+            292.42,
+            324.17,
+            108.49
           ],
           [
-            306.96,
-            320.18,
-            94.86
+            299.81,
+            337.35,
+            111.37
           ],
           [
-            317.02,
-            329.37,
-            93.18
+            307.02,
+            350.07,
+            114.44
           ],
           [
-            326.56,
-            338.08,
-            91.57
+            314.22,
+            361.87,
+            117.53
           ],
           [
-            335.29,
-            346,
-            90.11
+            321.49,
+            372.27,
+            120.46
           ],
           [
-            343.42,
-            352.93,
-            88.78
+            328.9,
+            380.77,
+            123.08
           ],
           [
-            351.47,
-            359.18,
-            87.52
+            336.39,
+            386.98,
+            125.2
           ],
           [
-            359.43,
-            365.1,
-            86.3
+            343.94,
+            390.72,
+            126.65
           ],
           [
-            367.18,
-            370.95,
-            85.1
+            353.47,
+            392.14,
+            127.18
           ],
           [
-            374.61,
-            377.01,
-            83.9
+            379.48,
+            397.41,
+            125.43
           ],
           [
-            381.55,
-            383.56,
-            82.67
+            403.39,
+            410.8,
+            123.69
           ],
           [
-            387.79,
-            390.91,
-            81.4
+            421.76,
+            430.71,
+            121.96
           ],
           [
-            393.08,
-            399.27,
-            80.06
+            432.93,
+            455.04,
+            120.23
           ],
           [
-            397.07,
-            408.51,
-            78.66
+            435.99,
+            481.32,
+            118.49
           ],
           [
-            399.8,
-            418.22,
-            77.22
+            430.83,
+            506.96,
+            116.76
           ],
           [
-            401.53,
-            428.16,
-            75.75
+            418.14,
+            529.46,
+            115.02
           ],
           [
-            402.54,
-            438.2,
-            74.24
+            399.33,
+            546.72,
+            113.29
           ],
           [
-            403.07,
-            448.21,
-            72.72
+            376.39,
+            557.18,
+            111.56
           ],
           [
-            403.35,
-            458.03,
-            71.17
+            351.65,
+            559.99,
+            109.82
           ],
           [
-            403.59,
-            467.51,
-            69.6
+            327.56,
+            555.07,
+            108.09
           ],
           [
-            403.99,
-            476.63,
-            68.03
+            306.46,
+            543.08,
+            106.35
           ],
           [
-            404.43,
-            485.66,
+            290.31,
+            525.37,
+            104.62
+          ],
+          [
+            280.57,
+            503.82,
+            102.88
+          ],
+          [
+            278.01,
+            480.63,
+            101.15
+          ],
+          [
+            282.7,
+            458.08,
+            99.41
+          ],
+          [
+            293.98,
+            438.37,
+            97.68
+          ],
+          [
+            310.59,
+            423.34,
+            95.95
+          ],
+          [
+            330.75,
+            414.31,
+            94.21
+          ],
+          [
+            352.4,
+            412.01,
+            92.48
+          ],
+          [
+            373.4,
+            416.46,
+            90.74
+          ],
+          [
+            391.71,
+            427.05,
+            89.01
+          ],
+          [
+            405.64,
+            442.56,
+            87.27
+          ],
+          [
+            413.94,
+            461.33,
+            85.54
+          ],
+          [
+            415.99,
+            481.44,
+            83.8
+          ],
+          [
+            411.77,
+            500.89,
+            82.07
+          ],
+          [
+            401.88,
+            517.8,
+            80.33
+          ],
+          [
+            387.47,
+            530.61,
+            78.59
+          ],
+          [
+            370.09,
+            538.2,
+            76.86
+          ],
+          [
+            351.52,
+            539.99,
+            75.12
+          ],
+          [
+            333.61,
+            536,
+            73.39
+          ],
+          [
+            318.1,
+            526.81,
+            71.65
+          ],
+          [
+            306.41,
+            513.49,
+            69.91
+          ],
+          [
+            299.55,
+            497.49,
+            68.18
+          ],
+          [
+            298.02,
+            480.47,
             66.44
           ],
           [
-            404.64,
-            494.71,
-            64.83
+            301.78,
+            464.11,
+            64.7
           ],
           [
-            404.65,
-            503.65,
-            63.2
+            310.28,
+            450,
+            62.97
           ],
           [
-            404.5,
-            512.51,
-            61.56
+            322.5,
+            439.42,
+            61.23
           ],
           [
-            404.22,
-            521.29,
-            59.91
+            337.11,
+            433.29,
+            59.49
           ],
           [
-            403.85,
-            530.03,
-            58.27
+            352.6,
+            432.02,
+            57.75
           ],
           [
-            403.43,
-            538.72,
-            56.63
+            367.41,
+            435.56,
+            56.02
           ],
           [
-            402.99,
-            547.45,
-            55
+            380.12,
+            443.37,
+            54.28
           ],
           [
-            402.44,
-            556.41,
-            53.29
+            389.57,
+            454.5,
+            52.54
           ],
           [
-            401.71,
-            565.61,
-            51.49
-          ],
-          [
-            400.86,
-            574.85,
-            49.66
-          ],
-          [
-            399.96,
-            583.98,
-            47.86
-          ],
-          [
-            399.06,
-            592.87,
-            46.14
-          ],
-          [
-            398.23,
-            601.35,
-            44.56
-          ],
-          [
-            397.52,
-            609.28,
-            43.19
-          ],
-          [
-            396.98,
-            616.51,
-            42.08
-          ],
-          [
-            396.62,
-            623.24,
-            41.25
-          ],
-          [
-            396.37,
-            629.68,
-            40.65
-          ],
-          [
-            396.21,
-            635.78,
-            40.22
-          ],
-          [
-            396.12,
-            641.47,
-            39.93
-          ],
-          [
-            396.08,
-            646.7,
-            39.72
-          ],
-          [
-            396.06,
-            651.43,
-            39.56
-          ],
-          [
-            396.04,
-            655.59,
-            39.39
+            394.98,
+            467.73,
+            50.8
           ],
           [
             396,
-            659.12,
-            39.16
+            481.06,
+            49.08
           ],
           [
-            395.95,
-            661.72,
-            38.92
+            395,
+            496.26,
+            47.1
           ],
           [
-            395.93,
-            663.31,
-            38.72
+            395,
+            512,
+            45.15
           ],
           [
-            395.93,
-            664.13,
-            38.51
-          ],
-          [
-            395.93,
-            664.26,
-            38.09
-          ],
-          [
-            395.9,
-            663.86,
-            37.1
-          ],
-          [
-            395.95,
-            664.32,
-            37.65
+            395,
+            529.8,
+            44.17
           ],
           [
             395.99,
-            665.1,
+            551.65,
+            43.18
+          ],
+          [
+            397,
+            575.83,
+            42.18
+          ],
+          [
+            397,
+            600.17,
+            41.18
+          ],
+          [
+            396,
+            622.19,
+            40.18
+          ],
+          [
+            396,
+            642,
+            39.78
+          ],
+          [
+            396,
+            659,
+            39.16
+          ],
+          [
+            396,
+            666,
             38.1
-          ],
-          [
-            396,
-            665.97,
-            38.09
-          ],
-          [
-            396,
-            667.09,
-            37.98
-          ],
-          [
-            396,
-            668.32,
-            37.85
-          ],
-          [
-            396,
-            669.62,
-            37.7
-          ],
-          [
-            396,
-            670.94,
-            37.56
-          ],
-          [
-            396,
-            672.2,
-            37.43
-          ],
-          [
-            396,
-            673.34,
-            37.31
-          ],
-          [
-            396,
-            674.29,
-            37.2
           ],
           [
             396,
@@ -768,324 +788,344 @@
             113.85
           ],
           [
-            262.35,
-            269.8,
-            112.96
+            262.98,
+            270.37,
+            113
           ],
           [
-            271.52,
-            277.64,
-            111.86
+            273.47,
+            281.27,
+            113.46
           ],
           [
-            281.36,
-            286.28,
-            110.52
+            282.97,
+            293.68,
+            114.77
           ],
           [
-            291.6,
-            295.43,
-            108.99
+            291.51,
+            306.8,
+            116.76
           ],
           [
-            302,
-            304.84,
-            107.35
+            299.36,
+            320.19,
+            119.28
           ],
           [
-            312.35,
-            314.27,
-            105.66
+            306.77,
+            333.42,
+            122.16
           ],
           [
-            322.41,
-            323.46,
-            103.98
+            313.92,
+            346.02,
+            125.23
           ],
           [
-            331.95,
-            332.16,
-            102.37
+            320.91,
+            357.5,
+            128.31
           ],
           [
-            340.57,
-            339.99,
-            100.91
+            327.8,
+            367.35,
+            131.25
           ],
           [
-            348.47,
-            346.72,
-            99.58
+            334.5,
+            375.06,
+            133.86
           ],
           [
-            356.31,
+            340.75,
+            380.28,
+            136
+          ],
+          [
+            346.35,
+            383.09,
+            137.46
+          ],
+          [
+            354.94,
+            384.27,
+            137.99
+          ],
+          [
+            382.25,
+            389.9,
+            136.24
+          ],
+          [
+            408.34,
+            404.52,
+            134.5
+          ],
+          [
+            428.41,
+            426.27,
+            132.77
+          ],
+          [
+            440.63,
+            452.87,
+            131.03
+          ],
+          [
+            443.99,
+            481.65,
+            129.3
+          ],
+          [
+            438.33,
+            509.74,
+            127.57
+          ],
+          [
+            424.41,
+            534.43,
+            125.83
+          ],
+          [
+            403.76,
+            553.39,
+            124.1
+          ],
+          [
+            378.54,
+            564.89,
+            122.36
+          ],
+          [
+            351.31,
+            567.98,
+            120.63
+          ],
+          [
+            324.76,
+            562.56,
+            118.89
+          ],
+          [
+            301.47,
+            549.33,
+            117.16
+          ],
+          [
+            283.63,
+            529.78,
+            115.43
+          ],
+          [
+            272.85,
+            505.94,
+            113.69
+          ],
+          [
+            270.02,
+            480.25,
+            111.96
+          ],
+          [
+            275.22,
+            455.26,
+            110.22
+          ],
+          [
+            287.75,
+            433.37,
+            108.49
+          ],
+          [
+            306.21,
+            416.64,
+            106.75
+          ],
+          [
+            328.66,
+            406.59,
+            105.02
+          ],
+          [
             352.81,
-            98.32
+            404.02,
+            103.28
           ],
           [
-            364.22,
-            358.7,
-            97.1
+            376.26,
+            408.99,
+            101.55
           ],
           [
-            372.12,
-            364.66,
-            95.9
+            396.75,
+            420.83,
+            99.81
           ],
           [
-            379.88,
-            370.99,
-            94.7
+            412.35,
+            438.2,
+            98.08
           ],
           [
-            387.34,
-            378.05,
-            93.47
+            421.67,
+            459.27,
+            96.34
           ],
           [
-            394.24,
-            386.17,
-            92.2
+            423.98,
+            481.88,
+            94.61
           ],
           [
-            400.16,
-            395.54,
-            90.86
+            419.23,
+            503.78,
+            92.87
           ],
           [
-            404.61,
-            405.85,
-            89.45
+            408.08,
+            522.87,
+            91.14
           ],
           [
-            407.6,
-            416.45,
-            88.02
+            391.79,
+            537.35,
+            89.4
           ],
           [
-            409.46,
-            427.08,
-            86.54
+            372.11,
+            545.94,
+            87.66
           ],
           [
-            410.52,
-            437.59,
-            85.04
+            351.04,
+            547.97,
+            85.93
           ],
           [
-            411.06,
-            447.88,
-            83.51
+            330.68,
+            543.44,
+            84.19
           ],
           [
-            411.35,
-            457.82,
-            81.96
+            313,
+            532.97,
+            82.46
           ],
           [
-            411.58,
-            467.23,
-            80.4
+            299.65,
+            517.77,
+            80.72
           ],
           [
-            411.98,
-            476.26,
-            78.82
+            291.79,
+            499.46,
+            78.98
           ],
           [
-            412.43,
-            485.37,
-            77.23
+            290.04,
+            479.93,
+            77.24
           ],
           [
-            412.64,
-            494.61,
-            75.62
+            294.36,
+            461.12,
+            75.51
           ],
           [
-            412.65,
-            503.72,
-            73.99
+            304.15,
+            444.85,
+            73.77
           ],
           [
-            412.5,
-            512.7,
-            72.35
+            318.27,
+            432.63,
+            72.03
           ],
           [
-            412.21,
-            521.59,
-            70.71
+            335.2,
+            425.52,
+            70.29
           ],
           [
-            411.84,
-            530.39,
-            69.06
+            353.2,
+            424.04,
+            68.56
           ],
           [
-            411.42,
-            539.12,
-            67.42
+            370.46,
+            428.16,
+            66.82
           ],
           [
-            410.97,
-            547.9,
-            65.79
+            385.32,
+            437.28,
+            65.08
           ],
           [
-            410.42,
-            556.98,
-            64.08
+            396.4,
+            450.34,
+            63.34
           ],
           [
-            409.68,
-            566.29,
-            62.28
-          ],
-          [
-            408.82,
-            575.6,
-            60.45
-          ],
-          [
-            407.92,
-            584.77,
-            58.65
-          ],
-          [
-            407.02,
-            593.66,
-            56.93
-          ],
-          [
-            406.2,
-            602.1,
-            55.35
-          ],
-          [
-            405.49,
-            609.94,
-            53.98
-          ],
-          [
-            404.97,
-            617.03,
-            52.88
-          ],
-          [
-            404.61,
-            623.61,
-            52.06
-          ],
-          [
-            404.37,
-            629.94,
-            51.46
-          ],
-          [
-            404.21,
-            635.95,
-            51.03
-          ],
-          [
-            404.12,
-            641.57,
-            50.74
-          ],
-          [
-            404.08,
-            646.75,
-            50.53
-          ],
-          [
-            404.06,
-            651.46,
-            50.37
-          ],
-          [
-            404.04,
-            655.66,
-            50.2
+            402.76,
+            465.9,
+            61.6
           ],
           [
             404,
-            659.24,
+            481.11,
+            59.88
+          ],
+          [
+            402.99,
+            496.52,
+            57.9
+          ],
+          [
+            403,
+            512,
+            55.95
+          ],
+          [
+            403,
+            529.6,
+            54.99
+          ],
+          [
+            403.98,
+            551.31,
+            53.99
+          ],
+          [
+            405,
+            575.67,
+            52.99
+          ],
+          [
+            405,
+            600.35,
+            51.99
+          ],
+          [
+            404,
+            622.38,
+            50.99
+          ],
+          [
+            404,
+            642,
+            50.6
+          ],
+          [
+            404,
+            659,
             49.97
           ],
           [
-            403.95,
-            661.85,
-            49.73
-          ],
-          [
-            403.93,
-            663.39,
-            49.53
-          ],
-          [
-            403.93,
-            664.08,
-            49.31
-          ],
-          [
-            403.92,
-            663.89,
-            48.85
-          ],
-          [
-            403.84,
-            662.92,
-            47.76
-          ],
-          [
-            403.93,
-            663.68,
-            48.38
-          ],
-          [
-            403.99,
-            664.92,
-            48.89
-          ],
-          [
             404,
-            665.94,
-            48.89
-          ],
-          [
-            404,
-            667.09,
-            48.79
-          ],
-          [
-            404,
-            668.32,
-            48.65
-          ],
-          [
-            404,
-            669.62,
-            48.51
-          ],
-          [
-            404,
-            670.94,
-            48.37
-          ],
-          [
-            404,
-            672.2,
-            48.23
-          ],
-          [
-            404,
-            673.34,
-            48.11
-          ],
-          [
-            404,
-            674.29,
-            48.01
+            666,
+            48.91
           ],
           [
             404,
@@ -1169,109 +1209,114 @@
             110.85
           ],
           [
-            281.36,
-            286.28,
-            107.52
+            282.97,
+            293.68,
+            111.77
           ],
           [
-            312.35,
-            314.27,
-            102.66
+            306.77,
+            333.42,
+            119.16
           ],
           [
-            340.57,
-            339.99,
-            97.91
+            327.8,
+            367.35,
+            128.25
           ],
           [
-            364.22,
-            358.7,
-            94.1
+            346.35,
+            383.09,
+            134.46
           ],
           [
-            387.34,
-            378.05,
-            90.47
+            408.34,
+            404.52,
+            131.5
           ],
           [
-            404.61,
-            405.85,
-            86.45
+            443.99,
+            481.65,
+            126.3
           ],
           [
-            410.52,
-            437.59,
-            82.04
+            403.76,
+            553.39,
+            121.1
           ],
           [
-            411.58,
-            467.23,
-            77.4
+            324.76,
+            562.56,
+            115.89
           ],
           [
-            412.64,
-            494.61,
-            72.62
+            272.85,
+            505.94,
+            110.69
           ],
           [
-            412.21,
-            521.59,
-            67.71
+            287.75,
+            433.37,
+            105.49
           ],
           [
-            410.97,
-            547.9,
-            62.79
+            352.81,
+            404.02,
+            100.28
           ],
           [
-            408.82,
-            575.6,
-            57.45
+            412.35,
+            438.2,
+            95.08
           ],
           [
-            406.2,
-            602.1,
-            52.35
+            419.23,
+            503.78,
+            89.87
           ],
           [
-            404.61,
-            623.61,
-            49.06
+            372.11,
+            545.94,
+            84.66
           ],
           [
-            404.12,
-            641.57,
-            47.74
+            313,
+            532.97,
+            79.46
           ],
           [
-            404.04,
-            655.66,
-            47.2
+            290.04,
+            479.93,
+            74.24
           ],
           [
-            403.93,
-            663.39,
-            46.53
+            318.27,
+            432.63,
+            69.03
           ],
           [
-            403.84,
-            662.92,
-            44.76
+            370.46,
+            428.16,
+            63.82
+          ],
+          [
+            402.76,
+            465.9,
+            58.6
+          ],
+          [
+            403,
+            512,
+            52.95
+          ],
+          [
+            405,
+            575.67,
+            49.99
           ],
           [
             404,
-            665.94,
-            45.89
-          ],
-          [
-            404,
-            669.62,
-            45.51
-          ],
-          [
-            404,
-            673.34,
-            45.11
+            642,
+            47.6
           ],
           [
             404,
@@ -1485,324 +1530,344 @@
             103.04
           ],
           [
-            246.82,
-            288.1,
-            102.15
+            246.51,
+            287.82,
+            102.19
           ],
           [
-            255.8,
-            295.78,
-            101.05
+            255.24,
+            296.88,
+            102.66
           ],
           [
-            265.44,
-            304.25,
-            99.71
+            263.35,
+            307.5,
+            103.96
           ],
           [
-            275.55,
-            313.28,
-            98.19
+            271.08,
+            319.41,
+            105.96
+          ],
+          [
+            278.54,
+            332.13,
+            108.49
           ],
           [
             285.87,
-            322.61,
-            96.55
+            345.2,
+            111.37
           ],
           [
-            296.18,
-            332,
-            94.86
+            293.23,
+            358.18,
+            114.44
           ],
           [
-            306.23,
-            341.18,
-            93.18
+            300.82,
+            370.62,
+            117.53
           ],
           [
-            315.79,
-            349.91,
-            91.57
+            308.88,
+            382.1,
+            120.46
           ],
           [
-            324.71,
-            358,
-            90.11
+            317.7,
+            392.2,
+            123.08
           ],
           [
-            333.31,
-            365.33,
-            88.78
-          ],
-          [
-            341.78,
-            371.91,
-            87.52
-          ],
-          [
-            349.84,
-            377.91,
-            86.3
-          ],
-          [
-            357.32,
-            383.55,
-            85.1
-          ],
-          [
-            364.06,
-            389.04,
-            83.9
-          ],
-          [
-            369.95,
-            394.59,
-            82.67
-          ],
-          [
-            374.91,
+            327.66,
             400.4,
-            81.4
+            125.2
           ],
           [
-            378.92,
-            406.73,
-            80.06
+            339.12,
+            405.98,
+            126.65
           ],
           [
-            381.98,
-            413.84,
-            78.66
+            350.53,
+            407.86,
+            127.18
           ],
           [
-            384.19,
-            421.74,
-            77.22
+            373.96,
+            412.42,
+            125.43
           ],
           [
-            385.68,
-            430.32,
-            75.75
+            393.48,
+            423.37,
+            123.69
           ],
           [
-            386.59,
-            439.42,
-            74.24
+            408.45,
+            439.6,
+            121.96
           ],
           [
-            387.08,
-            448.86,
-            72.72
+            417.53,
+            459.37,
+            120.23
           ],
           [
-            387.35,
-            458.46,
-            71.17
+            420.01,
+            480.68,
+            118.49
           ],
           [
-            387.6,
-            468.06,
-            69.6
+            415.83,
+            501.39,
+            116.76
           ],
           [
-            388.01,
-            477.37,
-            68.03
+            405.6,
+            519.53,
+            115.02
           ],
           [
-            388.44,
-            486.24,
+            390.48,
+            533.39,
+            113.29
+          ],
+          [
+            372.1,
+            541.77,
+            111.56
+          ],
+          [
+            352.35,
+            544.01,
+            109.82
+          ],
+          [
+            333.17,
+            540.08,
+            108.09
+          ],
+          [
+            316.43,
+            530.57,
+            106.35
+          ],
+          [
+            303.66,
+            516.56,
+            104.62
+          ],
+          [
+            295.99,
+            499.58,
+            102.88
+          ],
+          [
+            293.99,
+            481.37,
+            101.15
+          ],
+          [
+            297.66,
+            463.74,
+            99.41
+          ],
+          [
+            306.46,
+            448.39,
+            97.68
+          ],
+          [
+            319.35,
+            436.73,
+            95.95
+          ],
+          [
+            334.93,
+            429.76,
+            94.21
+          ],
+          [
+            351.6,
+            427.99,
+            92.48
+          ],
+          [
+            367.68,
+            431.41,
+            90.74
+          ],
+          [
+            381.65,
+            439.49,
+            89.01
+          ],
+          [
+            392.21,
+            451.26,
+            87.27
+          ],
+          [
+            398.48,
+            465.44,
+            85.54
+          ],
+          [
+            400.01,
+            480.56,
+            83.8
+          ],
+          [
+            396.85,
+            495.1,
+            82.07
+          ],
+          [
+            389.49,
+            507.68,
+            80.33
+          ],
+          [
+            378.83,
+            517.14,
+            78.59
+          ],
+          [
+            366.05,
+            522.71,
+            76.86
+          ],
+          [
+            352.48,
+            524.01,
+            75.12
+          ],
+          [
+            339.48,
+            521.11,
+            73.39
+          ],
+          [
+            328.3,
+            514.48,
+            71.65
+          ],
+          [
+            319.93,
+            504.94,
+            69.91
+          ],
+          [
+            315.05,
+            493.55,
+            68.18
+          ],
+          [
+            313.98,
+            481.53,
             66.44
           ],
           [
-            388.64,
-            494.9,
-            64.83
+            316.62,
+            470.08,
+            64.7
           ],
           [
-            388.65,
-            503.52,
-            63.2
+            322.53,
+            460.28,
+            62.97
           ],
           [
-            388.5,
-            512.12,
-            61.56
+            330.95,
+            453,
+            61.23
           ],
           [
-            388.23,
-            520.7,
-            59.91
+            340.93,
+            448.82,
+            59.49
           ],
           [
-            387.87,
-            529.3,
-            58.27
+            351.4,
+            447.98,
+            57.75
           ],
           [
-            387.45,
-            537.93,
-            56.63
+            361.31,
+            450.35,
+            56.02
           ],
           [
-            387.01,
-            546.55,
-            55
+            369.73,
+            455.53,
+            54.28
           ],
           [
-            386.47,
-            555.29,
-            53.29
+            375.91,
+            462.83,
+            52.54
           ],
           [
-            385.76,
-            564.25,
-            51.49
-          ],
-          [
-            384.93,
-            573.33,
-            49.66
-          ],
-          [
-            384.04,
-            582.39,
-            47.86
-          ],
-          [
-            383.14,
-            591.28,
-            46.14
-          ],
-          [
-            382.3,
-            599.85,
-            44.56
-          ],
-          [
-            381.57,
-            607.97,
-            43.19
-          ],
-          [
-            381.02,
-            615.49,
-            42.08
-          ],
-          [
-            380.64,
-            622.49,
-            41.25
-          ],
-          [
-            380.38,
-            629.16,
-            40.65
-          ],
-          [
-            380.22,
-            635.44,
-            40.22
-          ],
-          [
-            380.13,
-            641.28,
-            39.93
-          ],
-          [
-            380.08,
-            646.6,
-            39.72
-          ],
-          [
-            380.06,
-            651.36,
-            39.56
-          ],
-          [
-            380.04,
-            655.46,
-            39.39
+            379.4,
+            471.4,
+            50.8
           ],
           [
             380,
-            658.88,
-            39.16
+            480.94,
+            49.08
           ],
           [
-            379.95,
-            661.45,
-            38.92
+            379,
+            495.74,
+            47.1
           ],
           [
-            379.93,
-            663.16,
-            38.72
+            379,
+            512,
+            45.15
           ],
           [
-            379.93,
-            664.22,
-            38.51
-          ],
-          [
-            379.95,
-            664.99,
-            38.09
+            379,
+            530.2,
+            44.17
           ],
           [
             380.01,
-            665.76,
-            37.1
+            552.35,
+            43.18
+          ],
+          [
+            381,
+            576.17,
+            42.18
+          ],
+          [
+            381,
+            599.83,
+            41.18
           ],
           [
             380,
-            665.59,
-            37.65
+            621.81,
+            40.18
           ],
           [
             380,
-            665.45,
+            642,
+            39.78
+          ],
+          [
+            380,
+            659,
+            39.16
+          ],
+          [
+            380,
+            666,
             38.1
-          ],
-          [
-            380,
-            666.03,
-            38.09
-          ],
-          [
-            380,
-            667.09,
-            37.98
-          ],
-          [
-            380,
-            668.32,
-            37.85
-          ],
-          [
-            380,
-            669.62,
-            37.7
-          ],
-          [
-            380,
-            670.94,
-            37.56
-          ],
-          [
-            380,
-            672.2,
-            37.43
-          ],
-          [
-            380,
-            673.34,
-            37.31
-          ],
-          [
-            380,
-            674.29,
-            37.2
           ],
           [
             380,
@@ -2016,324 +2081,344 @@
             113.85
           ],
           [
-            241.65,
-            294.2,
-            112.96
+            241.02,
+            293.63,
+            113
           ],
           [
-            250.56,
-            301.82,
-            111.86
+            249.17,
+            302.08,
+            113.46
           ],
           [
-            260.14,
-            310.23,
-            110.52
+            256.81,
+            312.11,
+            114.77
           ],
           [
-            270.2,
-            319.23,
-            108.99
+            264.28,
+            323.61,
+            116.76
           ],
           [
-            280.5,
-            328.54,
-            107.35
+            271.6,
+            336.11,
+            119.28
           ],
           [
-            290.79,
-            337.91,
-            105.66
+            278.9,
+            349.13,
+            122.16
           ],
           [
-            300.84,
-            347.09,
-            103.98
+            286.33,
+            362.23,
+            125.23
           ],
           [
-            310.41,
-            355.83,
-            102.37
+            294.12,
+            375,
+            128.31
           ],
           [
-            319.43,
-            364.01,
-            100.91
+            302.57,
+            387.02,
+            131.25
           ],
           [
-            328.26,
-            371.53,
-            99.58
+            312.1,
+            397.91,
+            133.86
           ],
           [
-            336.94,
-            378.28,
-            98.32
+            323.3,
+            407.1,
+            136
           ],
           [
-            345.04,
-            384.31,
-            97.1
+            336.71,
+            413.6,
+            137.46
           ],
           [
-            352.38,
-            389.84,
-            95.9
+            349.06,
+            415.73,
+            137.99
           ],
           [
-            358.79,
-            395.06,
-            94.7
+            371.2,
+            419.93,
+            136.24
           ],
           [
-            364.16,
-            400.11,
-            93.47
+            388.53,
+            429.66,
+            134.5
           ],
           [
-            368.47,
-            405.14,
-            92.2
+            401.8,
+            444.04,
+            132.77
           ],
           [
-            371.84,
-            410.46,
-            90.86
+            409.83,
+            461.54,
+            131.03
           ],
           [
-            374.44,
-            416.5,
-            89.45
+            412.01,
+            480.35,
+            129.3
           ],
           [
-            376.38,
-            423.5,
-            88.02
+            408.33,
+            498.61,
+            127.57
           ],
           [
-            377.75,
-            431.4,
-            86.54
+            399.32,
+            514.56,
+            125.83
           ],
           [
-            378.61,
-            440.03,
-            85.04
+            386.06,
+            526.73,
+            124.1
           ],
           [
-            379.09,
-            449.18,
-            83.51
+            369.96,
+            534.06,
+            122.36
           ],
           [
-            379.36,
-            458.67,
-            81.96
+            352.69,
+            536.02,
+            120.63
           ],
           [
-            379.6,
-            468.34,
-            80.4
+            335.98,
+            532.59,
+            118.89
           ],
           [
-            380.02,
-            477.74,
-            78.82
+            321.41,
+            524.31,
+            117.16
           ],
           [
-            380.45,
-            486.52,
-            77.23
+            310.34,
+            512.16,
+            115.43
           ],
           [
-            380.64,
-            495,
-            75.62
+            303.71,
+            497.46,
+            113.69
           ],
           [
-            380.65,
-            503.46,
-            73.99
+            301.98,
+            481.75,
+            111.96
           ],
           [
-            380.5,
-            511.92,
-            72.35
+            305.15,
+            466.57,
+            110.22
           ],
           [
-            380.24,
-            520.41,
-            70.71
+            312.7,
+            453.4,
+            108.49
           ],
           [
-            379.88,
-            528.94,
-            69.06
+            323.73,
+            443.42,
+            106.75
           ],
           [
-            379.46,
-            537.53,
-            67.42
+            337.02,
+            437.48,
+            105.02
           ],
           [
-            379.03,
-            546.1,
-            65.79
+            351.19,
+            435.98,
+            103.28
           ],
           [
-            378.49,
-            554.72,
-            64.08
+            364.82,
+            438.88,
+            101.55
           ],
           [
-            377.79,
-            563.57,
-            62.28
+            376.61,
+            445.7,
+            99.81
           ],
           [
-            376.97,
-            572.58,
-            60.45
+            385.5,
+            455.61,
+            98.08
           ],
           [
-            376.08,
-            581.6,
-            58.65
+            390.75,
+            467.5,
+            96.34
           ],
           [
-            375.18,
-            590.49,
-            56.93
+            392.02,
+            480.12,
+            94.61
           ],
           [
-            374.34,
-            599.1,
-            55.35
+            389.39,
+            492.21,
+            92.87
           ],
           [
-            373.6,
-            607.32,
-            53.98
+            383.3,
+            502.61,
+            91.14
           ],
           [
-            373.03,
-            614.97,
-            52.88
+            374.51,
+            510.41,
+            89.4
           ],
           [
-            372.65,
-            622.12,
-            52.06
+            364.03,
+            514.97,
+            87.66
           ],
           [
-            372.38,
-            628.9,
-            51.46
+            352.96,
+            516.03,
+            85.93
           ],
           [
-            372.22,
-            635.28,
-            51.03
+            342.42,
+            513.67,
+            84.19
           ],
           [
-            372.13,
-            641.18,
-            50.74
+            333.4,
+            508.31,
+            82.46
           ],
           [
-            372.08,
-            646.55,
-            50.53
+            326.69,
+            500.66,
+            80.72
           ],
           [
-            372.06,
-            651.32,
-            50.37
+            322.81,
+            491.58,
+            78.98
           ],
           [
-            372.04,
-            655.39,
-            50.2
+            321.96,
+            482.07,
+            77.24
+          ],
+          [
+            324.05,
+            473.07,
+            75.51
+          ],
+          [
+            328.66,
+            465.42,
+            73.77
+          ],
+          [
+            335.18,
+            459.79,
+            72.03
+          ],
+          [
+            342.84,
+            456.59,
+            70.29
+          ],
+          [
+            350.8,
+            455.96,
+            68.56
+          ],
+          [
+            358.26,
+            457.75,
+            66.82
+          ],
+          [
+            364.53,
+            461.61,
+            65.08
+          ],
+          [
+            369.08,
+            466.99,
+            63.34
+          ],
+          [
+            371.61,
+            473.23,
+            61.6
           ],
           [
             372,
-            658.76,
+            480.89,
+            59.88
+          ],
+          [
+            371.01,
+            495.48,
+            57.9
+          ],
+          [
+            371,
+            512,
+            55.95
+          ],
+          [
+            371,
+            530.4,
+            54.99
+          ],
+          [
+            372.02,
+            552.69,
+            53.99
+          ],
+          [
+            373,
+            576.33,
+            52.99
+          ],
+          [
+            373,
+            599.65,
+            51.99
+          ],
+          [
+            372,
+            621.62,
+            50.99
+          ],
+          [
+            372,
+            642,
+            50.6
+          ],
+          [
+            372,
+            659,
             49.97
           ],
           [
-            371.95,
-            661.32,
-            49.73
-          ],
-          [
-            371.93,
-            663.08,
-            49.53
-          ],
-          [
-            371.93,
-            664.26,
-            49.31
-          ],
-          [
-            371.95,
-            665.36,
-            48.85
-          ],
-          [
-            372.07,
-            666.7,
-            47.76
-          ],
-          [
-            372.03,
-            666.23,
-            48.38
-          ],
-          [
             372,
-            665.63,
-            48.89
-          ],
-          [
-            372,
-            666.06,
-            48.89
-          ],
-          [
-            372,
-            667.09,
-            48.79
-          ],
-          [
-            372,
-            668.32,
-            48.65
-          ],
-          [
-            372,
-            669.62,
-            48.51
-          ],
-          [
-            372,
-            670.94,
-            48.37
-          ],
-          [
-            372,
-            672.2,
-            48.23
-          ],
-          [
-            372,
-            673.34,
-            48.11
-          ],
-          [
-            372,
-            674.29,
-            48.01
+            666,
+            48.91
           ],
           [
             372,
@@ -2417,109 +2502,114 @@
             110.85
           ],
           [
-            260.14,
-            310.23,
-            107.52
+            256.81,
+            312.11,
+            111.77
           ],
           [
-            290.79,
-            337.91,
-            102.66
+            278.9,
+            349.13,
+            119.16
           ],
           [
-            319.43,
-            364.01,
-            97.91
+            302.57,
+            387.02,
+            128.25
           ],
           [
-            345.04,
-            384.31,
-            94.1
+            336.71,
+            413.6,
+            134.46
           ],
           [
-            364.16,
-            400.11,
-            90.47
+            388.53,
+            429.66,
+            131.5
           ],
           [
-            374.44,
-            416.5,
-            86.45
+            412.01,
+            480.35,
+            126.3
           ],
           [
-            378.61,
-            440.03,
-            82.04
+            386.06,
+            526.73,
+            121.1
           ],
           [
-            379.6,
-            468.34,
-            77.4
+            335.98,
+            532.59,
+            115.89
           ],
           [
-            380.64,
-            495,
-            72.62
+            303.71,
+            497.46,
+            110.69
           ],
           [
-            380.24,
-            520.41,
-            67.71
+            312.7,
+            453.4,
+            105.49
           ],
           [
-            379.03,
-            546.1,
-            62.79
+            351.19,
+            435.98,
+            100.28
           ],
           [
-            376.97,
-            572.58,
-            57.45
+            385.5,
+            455.61,
+            95.08
           ],
           [
-            374.34,
-            599.1,
-            52.35
+            389.39,
+            492.21,
+            89.87
           ],
           [
-            372.65,
-            622.12,
-            49.06
+            364.03,
+            514.97,
+            84.66
           ],
           [
-            372.13,
-            641.18,
-            47.74
+            333.4,
+            508.31,
+            79.46
           ],
           [
-            372.04,
-            655.39,
-            47.2
+            321.96,
+            482.07,
+            74.24
           ],
           [
-            371.93,
-            663.08,
-            46.53
+            335.18,
+            459.79,
+            69.03
           ],
           [
-            372.07,
-            666.7,
-            44.76
+            358.26,
+            457.75,
+            63.82
+          ],
+          [
+            371.61,
+            473.23,
+            58.6
+          ],
+          [
+            371,
+            512,
+            52.95
+          ],
+          [
+            373,
+            576.33,
+            49.99
           ],
           [
             372,
-            666.06,
-            45.89
-          ],
-          [
-            372,
-            669.62,
-            45.51
-          ],
-          [
-            372,
-            673.34,
-            45.11
+            642,
+            47.6
           ],
           [
             372,

@@ -185,3 +185,23 @@ test('Catalog listing fits the registry including JSONB separators',()=>{
   const bytes=Buffer.byteLength(text)
   assert.ok(bytes<=65536,'Catalog needs '+bytes+' bytes')
 })
+test('Whirlpool captures a left ramp shot for two full turns and feeds the right inlane',()=>{
+ const {game,tick,launch}=cabinet()
+ tick();launch()
+ const b=game.mechanism.balls[0]
+ Object.assign(b,{x:124,y:385,z:12,vx:0,vy:-1780,gated:true})
+ tick({},1/120)
+ assert.equal(b.ramp,0)
+ let angle=0,prev,highest=0
+ for(let i=0;i<300&&b.ramp===0;i++){
+   tick()
+   highest=Math.max(highest,b.z)
+   if(b.y>=398&&b.z>60){
+     const a=Math.atan2(b.y-481,b.x-352)
+     if(prev!==undefined)angle+=Math.atan2(Math.sin(a-prev),Math.cos(a-prev))
+     prev=a
+   }
+ }
+ assert.ok(angle>Math.PI*4,String(angle))
+ assert.ok(highest>135&&b.ramp===-1&&Math.abs(b.x-388)<5&&b.y>675)
+})

@@ -147,6 +147,8 @@ return cartridge
 })();
 function frame(dt,pad,game,screen,back){run(dt,pad,game,screen,back)}
 `
+const spiral=readFileSync(new URL("guide.js",import.meta.url),"utf8").trim()
+change("qA=new CA.Guide(","qA=new ("+spiral+")(")
 new Script('"use strict";(function(){\n'+code+'\nreturn frame;\n})')
 writeFileSync(new URL('game.js',import.meta.url),code)
 console.log('Wrote',Buffer.byteLength(code),'bytes')
